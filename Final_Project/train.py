@@ -16,10 +16,9 @@ from torchvision import datasets
 from train_utils import fit, get_device
 
 DATA_DIR = "dataset"
-MODEL_NAME = "SeaCNNv1"
+MODEL_NAME = "SeaCNNv2"
 
 SEED = 42
-IMG_SIZE = 128
 BATCH_SIZE = 64
 EPOCHS = 100
 LR = 1e-3
@@ -39,6 +38,9 @@ def main():
     print("device:", device)
     os.makedirs(MODEL_NAME, exist_ok=True)
 
+    model_class = getattr(models, MODEL_NAME)
+    img_size = model_class.img_size
+
     # data
     folder = datasets.ImageFolder(DATA_DIR)
     paths, labels = zip(*folder.samples)
@@ -51,7 +53,7 @@ def main():
         f"test: {len(splits['test'])}"
     )
 
-    loaders = make_loaders(splits, IMG_SIZE, batch_size=BATCH_SIZE)
+    loaders = make_loaders(splits, img_size, batch_size=BATCH_SIZE)
     plots.plot_class_distribution(
         splits["train"], class_names, os.path.join(MODEL_NAME, "class_distribution.png")
     )
@@ -64,11 +66,10 @@ def main():
     criterion = nn.CrossEntropyLoss(weight=weights, label_smoothing=LABEL_SMOOTHING)
 
     # model
-    # look up the class in models.py with the same name as MODEL_NAME
-    model = getattr(models, MODEL_NAME)(num_classes).to(device)
+    model = model_class(num_classes).to(device)
     # layer table
     model_summary = summary(
-        model, input_size=(1, 3, IMG_SIZE, IMG_SIZE), device=device, verbose=0
+        model, input_size=(1, 3, img_size, img_size), device=device, verbose=0
     )
     print(model_summary)
     with open(os.path.join(MODEL_NAME, "model_summary.txt"), "w") as f:
@@ -77,7 +78,7 @@ def main():
     config = {
         "model": MODEL_NAME,
         "params": model_summary.trainable_params,
-        "img_size": IMG_SIZE,
+        "img_size": img_size,
         "batch_size": BATCH_SIZE,
         "epochs": EPOCHS,
         "lr": LR,
