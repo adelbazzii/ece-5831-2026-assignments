@@ -16,7 +16,7 @@ from torchvision import datasets
 from train_utils import fit, get_device
 
 DATA_DIR = "dataset"
-MODEL_NAME = "SeaCNNv2"
+MODEL_NAME = "SeaCNNv3"
 
 SEED = 42
 BATCH_SIZE = 64
@@ -40,6 +40,7 @@ def main():
 
     model_class = getattr(models, MODEL_NAME)
     img_size = model_class.img_size
+    augment = model_class.augment
 
     # data
     folder = datasets.ImageFolder(DATA_DIR)
@@ -53,7 +54,7 @@ def main():
         f"test: {len(splits['test'])}"
     )
 
-    loaders = make_loaders(splits, img_size, batch_size=BATCH_SIZE)
+    loaders = make_loaders(splits, img_size, augment, batch_size=BATCH_SIZE)
     plots.plot_class_distribution(
         splits["train"], class_names, os.path.join(MODEL_NAME, "class_distribution.png")
     )
@@ -79,6 +80,7 @@ def main():
         "model": MODEL_NAME,
         "params": model_summary.trainable_params,
         "img_size": img_size,
+        "augment": augment,
         "batch_size": BATCH_SIZE,
         "epochs": EPOCHS,
         "lr": LR,

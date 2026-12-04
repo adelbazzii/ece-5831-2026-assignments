@@ -20,6 +20,7 @@ class SeaCNNv1(nn.Module):
     # 4 conv blocks (32, 64, 128, 256 filters) + global average pooling
     # 128x128 input becomes 8x8x256 before pooling
     img_size = 128
+    augment = "basic"
 
     def __init__(self, num_classes):
         super().__init__()
@@ -76,6 +77,7 @@ class SeaCNNv2(nn.Module):
     # 16 conv layers vs 8 in v1
     # 224x224 input -> 112 after the stem -> 112, 56, 28, 14 after each stage
     img_size = 224
+    augment = "basic"
 
     def __init__(self, num_classes):
         super().__init__()
@@ -103,3 +105,9 @@ class SeaCNNv2(nn.Module):
         x = self.features(x)
         x = self.pool(x)
         return self.classifier(x)
+
+
+class SeaCNNv3(SeaCNNv2):
+    # same network and input size as v2, only stronger augmentation
+    # (v2 overfit: 88% train vs 67% val accuracy)
+    augment = "strong"

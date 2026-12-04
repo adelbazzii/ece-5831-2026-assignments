@@ -39,19 +39,36 @@ def class_weights(samples, num_classes):
     return torch.tensor(w).float()
 
 
-def get_transforms(img_size):
-    train_tf = transforms.Compose(
-        [
-            transforms.RandomResizedCrop(img_size, scale=(0.6, 1.0)),
-            transforms.RandomHorizontalFlip(),
-            transforms.RandomRotation(15),
-            transforms.ColorJitter(
-                brightness=0.2, contrast=0.2, saturation=0.2, hue=0.02
-            ),
-            transforms.ToTensor(),
-            transforms.Normalize(MEAN, STD),
-        ]
-    )
+def get_transforms(img_size, augment="basic"):
+    if augment == "basic":
+        train_tf = transforms.Compose(
+            [
+                transforms.RandomResizedCrop(img_size, scale=(0.6, 1.0)),
+                transforms.RandomHorizontalFlip(),
+                transforms.RandomRotation(15),
+                transforms.ColorJitter(
+                    brightness=0.2, contrast=0.2, saturation=0.2, hue=0.02
+                ),
+                transforms.ToTensor(),
+                transforms.Normalize(MEAN, STD),
+            ]
+        )
+    elif augment == "strong":
+        # TrivialAugmentWide picks one random op per image (rotate, shear,
+        # color, contrast, ...) at a random strength
+        # RandomErasing blanks out a rectangle so the model can't rely on one region
+        train_tf = transforms.Compose(
+            [
+                transforms.RandomResizedCrop(img_size, scale=(0.6, 1.0)),
+                transforms.RandomHorizontalFlip(),
+                transforms.TrivialAugmentWide(),
+                transforms.ToTensor(),
+                transforms.Normalize(MEAN, STD),
+                transforms.RandomErasing(p=0.25),
+            ]
+        )
+    else:
+        raise ValueError(f"unknown augment setting: {augment}")
     test_tf = transforms.Compose(
         [
             transforms.Resize((img_size, img_size)),
@@ -77,8 +94,8 @@ class SeaAnimalDataset(Dataset):
         return self.transform(img), label
 
 
-def make_loaders(splits, img_size, batch_size=64, num_workers=8):
-    train_tf, test_tf = get_transforms(img_size)
+def make_loaders(splits, img_size, augment="basic", batch_size=64, num_workers=8):
+    train_tf, test_tf = get_transforms(img_size, augment)
     train_set = SeaAnimalDataset(splits["train"], train_tf)
     val_set = SeaAnimalDataset(splits["val"], test_tf)
     test_set = SeaAnimalDataset(splits["test"], test_tf)

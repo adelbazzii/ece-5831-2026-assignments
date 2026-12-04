@@ -2,6 +2,7 @@
   "model": "SeaCNNv2",
   "params": 2800951,
   "img_size": 224,
+  "augment": "basic",
   "batch_size": 64,
   "epochs": 100,
   "lr": 0.001,
