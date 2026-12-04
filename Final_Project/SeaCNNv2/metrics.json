@@ -1,0 +1,144 @@
+{
+  "test_loss": 1.6695836478202275,
+  "test_acc": 0.6830335439961108,
+  "test_top3_acc": 0.8614487117160914,
+  "test_top5_acc": 0.9134662129314536,
+  "test_balanced_acc": 0.6605416712501554,
+  "test_macro_f1": 0.6566071822849103,
+  "per_class_precision": {
+    "Clams": 0.527027027027027,
+    "Corals": 0.5204081632653061,
+    "Crabs": 0.8292682926829268,
+    "Dolphin": 0.7368421052631579,
+    "Eel": 0.4782608695652174,
+    "Fish": 0.47692307692307695,
+    "Jelly Fish": 0.8429752066115702,
+    "Lobster": 0.5930232558139535,
+    "Nudibranchs": 0.59375,
+    "Octopus": 0.3888888888888889,
+    "Otter": 0.9864864864864865,
+    "Penguin": 0.7397260273972602,
+    "Puffers": 0.5,
+    "Sea Rays": 0.5333333333333333,
+    "Sea Urchins": 0.898876404494382,
+    "Seahorse": 0.7,
+    "Seal": 0.6764705882352942,
+    "Sharks": 0.5925925925925926,
+    "Shrimp": 0.5925925925925926,
+    "Squid": 0.5774647887323944,
+    "Starfish": 0.8636363636363636,
+    "Turtle_Tortoise": 0.89272030651341,
+    "Whale": 0.6170212765957447
+  },
+  "per_class_recall": {
+    "Clams": 0.52,
+    "Corals": 0.68,
+    "Crabs": 0.9066666666666666,
+    "Dolphin": 0.8376068376068376,
+    "Eel": 0.44,
+    "Fish": 0.4189189189189189,
+    "Jelly Fish": 0.8031496062992126,
+    "Lobster": 0.68,
+    "Nudibranchs": 0.76,
+    "Octopus": 0.5,
+    "Otter": 0.9733333333333334,
+    "Penguin": 0.75,
+    "Puffers": 0.4625,
+    "Sea Rays": 0.41025641025641024,
+    "Sea Urchins": 0.9195402298850575,
+    "Seahorse": 0.5833333333333334,
+    "Seal": 0.7419354838709677,
+    "Sharks": 0.5454545454545454,
+    "Shrimp": 0.4383561643835616,
+    "Squid": 0.5694444444444444,
+    "Starfish": 0.76,
+    "Turtle_Tortoise": 0.8175438596491228,
+    "Whale": 0.6744186046511628
+  },
+  "per_class_f1": {
+    "Clams": 0.5234899328859061,
+    "Corals": 0.5895953757225434,
+    "Crabs": 0.8662420382165605,
+    "Dolphin": 0.784,
+    "Eel": 0.4583333333333333,
+    "Fish": 0.4460431654676259,
+    "Jelly Fish": 0.8225806451612904,
+    "Lobster": 0.6335403726708074,
+    "Nudibranchs": 0.6666666666666666,
+    "Octopus": 0.4375,
+    "Otter": 0.9798657718120806,
+    "Penguin": 0.7448275862068966,
+    "Puffers": 0.4805194805194805,
+    "Sea Rays": 0.463768115942029,
+    "Sea Urchins": 0.9090909090909091,
+    "Seahorse": 0.6363636363636364,
+    "Seal": 0.7076923076923077,
+    "Sharks": 0.5680473372781065,
+    "Shrimp": 0.5039370078740157,
+    "Squid": 0.5734265734265734,
+    "Starfish": 0.8085106382978723,
+    "Turtle_Tortoise": 0.8534798534798534,
+    "Whale": 0.6444444444444445
+  },
+  "most_confused": [
+    {
+      "true": "Sea Rays",
+      "pred": "Sharks",
+      "count": 12
+    },
+    {
+      "true": "Fish",
+      "pred": "Corals",
+      "count": 12
+    },
+    {
+      "true": "Sharks",
+      "pred": "Whale",
+      "count": 10
+    },
+    {
+      "true": "Shrimp",
+      "pred": "Nudibranchs",
+      "count": 10
+    },
+    {
+      "true": "Octopus",
+      "pred": "Corals",
+      "count": 9
+    },
+    {
+      "true": "Clams",
+      "pred": "Octopus",
+      "count": 9
+    },
+    {
+      "true": "Whale",
+      "pred": "Dolphin",
+      "count": 9
+    },
+    {
+      "true": "Puffers",
+      "pred": "Eel",
+      "count": 9
+    },
+    {
+      "true": "Eel",
+      "pred": "Octopus",
+      "count": 9
+    },
+    {
+      "true": "Fish",
+      "pred": "Puffers",
+      "count": 8
+    }
+  ],
+  "train_val_gap": {
+    "best_epoch": 74,
+    "train_acc": 0.8773070469798657,
+    "val_acc": 0.6650461837627613,
+    "acc_gap": 0.21226086321710447,
+    "train_loss": 1.0831694010920172,
+    "val_loss": 1.6871371920617622,
+    "loss_gap": 0.603967790969745
+  }
+}
