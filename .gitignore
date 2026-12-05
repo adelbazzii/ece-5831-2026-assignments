@@ -8,4 +8,4 @@ A_09/dataset/
 Final_Project/dataset/
 
 # model checkpoints
-Final_Project/**/*.pt
+# Final_Project/**/*.pt
