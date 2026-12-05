@@ -21,6 +21,7 @@ class SeaCNNv1(nn.Module):
     # 128x128 input becomes 8x8x256 before pooling
     img_size = 128
     augment = "basic"
+    epochs = 100
 
     def __init__(self, num_classes):
         super().__init__()
@@ -78,6 +79,7 @@ class SeaCNNv2(nn.Module):
     # 224x224 input -> 112 after the stem -> 112, 56, 28, 14 after each stage
     img_size = 224
     augment = "basic"
+    epochs = 100
 
     def __init__(self, num_classes):
         super().__init__()
@@ -111,3 +113,9 @@ class SeaCNNv3(SeaCNNv2):
     # same network and input size as v2, only stronger augmentation
     # (v2 overfit: 88% train vs 67% val accuracy)
     augment = "strong"
+
+
+class SeaCNNv4(SeaCNNv3):
+    # same as v3 but trained for 200 epochs
+    # v3 was still improving when its learning rate reached 0 at epoch 100
+    epochs = 200

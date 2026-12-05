@@ -16,11 +16,10 @@ from torchvision import datasets
 from train_utils import fit, get_device
 
 DATA_DIR = "dataset"
-MODEL_NAME = "SeaCNNv3"
+MODEL_NAME = "SeaCNNv4"
 
 SEED = 42
 BATCH_SIZE = 64
-EPOCHS = 100
 LR = 1e-3
 WEIGHT_DECAY = 1e-4
 PATIENCE = 10
@@ -41,6 +40,7 @@ def main():
     model_class = getattr(models, MODEL_NAME)
     img_size = model_class.img_size
     augment = model_class.augment
+    epochs = model_class.epochs
 
     # data
     folder = datasets.ImageFolder(DATA_DIR)
@@ -82,7 +82,7 @@ def main():
         "img_size": img_size,
         "augment": augment,
         "batch_size": BATCH_SIZE,
-        "epochs": EPOCHS,
+        "epochs": epochs,
         "lr": LR,
         "weight_decay": WEIGHT_DECAY,
         "patience": PATIENCE,
@@ -98,7 +98,7 @@ def main():
 
     # training
     optimizer = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=WEIGHT_DECAY)
-    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=EPOCHS)
+    scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs)
     history = fit(
         model,
         loaders,
@@ -106,7 +106,7 @@ def main():
         optimizer,
         scheduler,
         device,
-        EPOCHS,
+        epochs,
         os.path.join(MODEL_NAME, "best.pt"),
         patience=PATIENCE,
     )
