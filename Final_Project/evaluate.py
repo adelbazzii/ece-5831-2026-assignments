@@ -13,7 +13,7 @@ from torchvision import datasets
 from train_utils import get_device
 
 DATA_DIR = "dataset"
-MODEL_NAME = "SeaCNNv1"
+MODEL_NAME = "SeaCNNv4"
 
 
 def run_test(model, loaders, criterion, device, class_names, history, model_name):
